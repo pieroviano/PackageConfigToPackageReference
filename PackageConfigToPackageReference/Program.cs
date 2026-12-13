@@ -18,7 +18,8 @@ public class Program
 
         try
         {
-            return SolutionConverter.IsSolution(args[0]) ? Converter.ConvertSolution(args[0]) : Converter.ConvertProject(args[0]);
+            var converter = new Converter(Console.Out, Console.Error);
+            return SolutionConverter.IsSolution(args[0]) ? converter.ConvertSolution(args[0]) : converter.ConvertProject(args[0]);
         }
         catch (Exception ex) when (SolutionConverter.IsExpected(ex))
         {
