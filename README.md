@@ -1,6 +1,6 @@
 # PackageConfigToPackageReference
 
-A console tool that migrates a C# project from `packages.config` to `PackageReference`. It edits the `.csproj` in place and then deletes `packages.config`.
+A console tool that migrates a C# project, or every C# project of a solution, from `packages.config` to `PackageReference`. It edits the `.csproj` in place and then deletes `packages.config`.
 
 ## Requirements
 
@@ -8,19 +8,31 @@ The .NET 10 SDK, to build and run the tool. The projects it converts can target 
 
 ## Usage
 
-> **The project is changed without a backup.** Commit your work first.
+> **Projects are changed, and the `packages` folder is deleted, without a backup.** Commit your work first.
 
 ```
 dotnet build PackageConfigToPackageReference.slnx
 dotnet run --project PackageConfigToPackageReference -- "C:\path\to\App.csproj"
+dotnet run --project PackageConfigToPackageReference -- "C:\path\to\App.sln"
 ```
 
 `packages.config` must be in the same folder as the project. If it isn't there, nothing is changed.
 
+### Solutions
+
+Given a `.sln` or `.slnx` file, the tool converts each C# project that has a `packages.config` and ignores the others. A project that fails doesn't stop the rest.
+
+It then deletes the `packages` folder next to the solution file. The folder is kept, and the reasons are printed, if:
+
+- a project of the solution still has a `packages.config` (a failed conversion, or a project that isn't C#), still contains paths into a packages folder, or can't be read;
+- the folder contains anything that doesn't look like a NuGet package.
+
+Fix what is reported and run the tool again to delete it. Projects outside the solution and shared `.props` or `.targets` files are not checked, so make sure they don't use the same folder.
+
 | Exit code | Meaning |
 |---|---|
-| 0 | Project converted, or nothing to convert |
-| 1 | Error, described on standard error |
+| 0 | Converted, or nothing to convert |
+| 1 | Error, or `packages` folder kept; described on standard error |
 | 2 | Wrong number of arguments |
 
 ## Example
@@ -66,7 +78,8 @@ The tool prints a warning when something needs a manual check:
 
 - Packages that rely on `install.ps1`, or that copy content files into the project, don't do so with `PackageReference`. The tool does not detect them.
 - Central package management (`Directory.Packages.props`) is not supported: versions are always written to the project.
-- Only `.csproj` files are accepted, one at a time.
+- Only C# projects are converted.
+- A packages folder moved elsewhere with `repositoryPath` in `nuget.config` is not deleted.
 
 After converting, restore and build the project, then check that it still runs correctly.
 

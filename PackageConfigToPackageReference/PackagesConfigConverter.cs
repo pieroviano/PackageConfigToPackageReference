@@ -14,7 +14,7 @@ public sealed record ConversionResult(
 /// <summary>Replaces the packages.config of a project with PackageReference items.</summary>
 public static partial class PackagesConfigConverter
 {
-    private const string PackagesConfigFileName = "packages.config";
+    internal const string PackagesConfigFileName = "packages.config";
     private const string EnsureImportsTargetName = "EnsureNuGetPackageBuildImports";
 
     private sealed record Package(string Id, string Version, bool IsDevelopmentDependency, string? AllowedVersions);
@@ -23,7 +23,11 @@ public static partial class PackagesConfigConverter
     /// Converts the project in place and deletes its packages.config.
     /// Nothing is written unless both files were read and processed successfully.
     /// </summary>
-    public static ConversionResult Convert(string projectPath)
+    public static ConversionResult Convert(string projectPath) => Convert(projectPath, deleteConfig: true);
+
+    /// <param name="projectPath">The project to convert.</param>
+    /// <param name="deleteConfig">False when other projects in the same folder still need the file.</param>
+    internal static ConversionResult Convert(string projectPath, bool deleteConfig)
     {
         projectPath = Path.GetFullPath(projectPath);
         if (!string.Equals(Path.GetExtension(projectPath), ".csproj", StringComparison.OrdinalIgnoreCase))
@@ -61,9 +65,14 @@ public static partial class PackagesConfigConverter
         warnings.AddRange(FindLeftovers(root, packages));
 
         File.WriteAllBytes(projectPath, Save(project, originalBytes));
-        File.Delete(configPath);
+        if (deleteConfig)
+            File.Delete(configPath);
         return new ConversionResult(true, removedReferences, addedPackages, warnings);
     }
+
+    /// <summary>Tells whether a project file of any type contains paths into a packages folder.</summary>
+    internal static bool UsesPackagesFolder(string projectPath) =>
+        FindLeftovers(Load(File.ReadAllBytes(projectPath)).Root!, []).Any();
 
     private static List<Package> ReadPackages(string configPath)
     {
