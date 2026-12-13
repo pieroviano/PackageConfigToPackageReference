@@ -2,11 +2,14 @@
   <Folder Name="/Solution Items/">
     <File Path=".gitignore" />
     <File Path="CLAUDE.md" />
+    <File Path="Directory.Build.Props" />
+    <File Path="Directory.Nuget.Props" />
     <File Path="LICENSE.txt" />
     <File Path="README.md" />
   </Folder>
   <Folder Name="/Tests/">
     <Project Path="PackageConfigToPackageReference.Tests/PackageConfigToPackageReference.Tests.csproj" />
   </Folder>
+  <Project Path="PackageConfigToPackageReference.Logic/PackageConfigToPackageReference.Logic.csproj" />
   <Project Path="PackageConfigToPackageReference/PackageConfigToPackageReference.csproj" />
 </Solution>

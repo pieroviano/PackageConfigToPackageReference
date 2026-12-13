@@ -1,0 +1,14 @@
+<Project>
+  <Import Project="Directory.Nuget.Props" Condition="'$(DirectoryNuGet)'==''" />
+  <PropertyGroup>
+    <VersionPrefix>$(PackageConfigToPackageReferenceVersion)</VersionPrefix>
+    <VersionSuffix>$([System.DateTime]::Now.ToString("yy"))$([System.DateTime]::Now.DayOfYear.ToString("000"))</VersionSuffix>
+    <SolutionDir Condition="'$(SolutionDir)'==''">$(MSBuildThisFileDirectory)</SolutionDir>
+  </PropertyGroup>
+  <PropertyGroup>
+    <CleanCacheVersion Condition="'$(CleanCacheVersion)'==''">1.0.0</CleanCacheVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Net4x.CleanCache" Version="$(CleanCacheVersion)" PrivateAssets="All" />
+  </ItemGroup>
+</Project>

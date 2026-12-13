@@ -15,7 +15,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\PackageConfigToPackageReference\PackageConfigToPackageReference.csproj" />
+    <ProjectReference Include="..\PackageConfigToPackageReference.Logic\PackageConfigToPackageReference.Logic.csproj" />
   </ItemGroup>
 
   <ItemGroup>

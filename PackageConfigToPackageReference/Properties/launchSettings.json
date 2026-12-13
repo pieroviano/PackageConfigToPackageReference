@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "PackageConfigToPackageReference": {
+      "commandName": "Project",
+      "commandLineArgs": "C:\\Temp\\WebApplicationToConvert\\WebApplicationToConvert.slnx"
+    }
+  }
+}

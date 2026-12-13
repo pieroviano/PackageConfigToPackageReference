@@ -59,7 +59,7 @@ public static partial class SolutionConverter
     }
 
     /// <summary>Failures caused by the files being processed rather than by a bug.</summary>
-    internal static bool IsExpected(Exception ex) =>
+    public static bool IsExpected(Exception ex) =>
         ex is IOException or UnauthorizedAccessException or ArgumentException or InvalidDataException or XmlException;
 
     /// <summary>Projects in one folder share its packages.config, so it is deleted only after the last one.</summary>
